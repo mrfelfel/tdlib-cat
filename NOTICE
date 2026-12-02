@@ -1,0 +1,30 @@
+tdlib-cat
+=========
+
+This project builds TDLib (https://github.com/tdlib/td), Copyright (c)
+Telegram Systems LLP, under the Boost Software License 1.0. The license text
+is in LICENSE.
+
+Modifications
+-------------
+
+The files changed by patch/tdlib-selfhosted.patch are modifications by
+mrfelfel (2026) and are distributed under the same Boost Software License 1.0:
+
+  - CMakeLists.txt
+  - td/telegram/Td.cpp
+  - td/telegram/net/ConnectionCreator.cpp
+  - td/telegram/net/NetQueryDispatcher.h
+  - td/telegram/net/PublicRsaKeySharedMain.cpp
+  - td/telegram/net/SelfHostedServer.h.in (new)
+
+The upstream source tree is not vendored here; the patch is applied to the
+upstream commit pinned in scripts/build-tdlib.sh at build time.
+
+Intent
+------
+
+The resulting library contains a single MTProto data centre and a public key
+for Cat Messenger (CatGram), a self-hosted deployment. It cannot connect to
+Telegram's production data centres and is not intended to. This project is
+not affiliated with, endorsed by, or connected to Telegram Messenger LLP.
